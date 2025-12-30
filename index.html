@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Krishna Nand Singh | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="
+margin:0;
+font-family:'Segoe UI',Arial,sans-serif;
+background:linear-gradient(120deg,#020617,#0f172a,#1e293b);
+color:white;
+">
+
+<!-- ================= HERO ================= -->
+<div style="
+text-align:center;
+padding:60px 16px 30px;
+background:radial-gradient(circle at top,#6366f1,#1e1b4b,#020617);
+">
+
+<!-- PROFILE PHOTO -->
+<div style="
+width:140px;
+height:140px;
+border-radius:50%;
+margin:0 auto 12px;
+background:linear-gradient(45deg,#22c55e,#6366f1,#ec4899);
+padding:4px;
+animation:popIn 0.6s ease;
+">
+<img src="profile.jpeg" alt="Krishna Nand Singh"
+style="
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+">
+</div>
+
+<h1>Krishna Nand Singh</h1>
+<p>BCA Student • Aspiring Software Developer</p>
+
+<!-- ACTION BUTTONS -->
+<div style="
+margin-top:22px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:14px;
+">
+
+<button id="resumeBtn" style="
+width:260px;
+padding:14px 0;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#facc15,#fb923c,#ef4444);
+color:#020617;
+font-weight:900;
+font-size:16px;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+box-shadow:0 0 25px rgba(250,204,21,0.8);
+">
+🔥 Download Resume
+<span id="fire"></span>
+</button>
+
+<button id="contactBtn" style="
+width:260px;
+padding:14px 0;
+border:none;
+border-radius:40px;
+background:#22c55e;
+color:white;
+font-weight:700;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 6px 18px rgba(34,197,94,0.6);
+">
+📞 Contact Me
+</button>
+
+</div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div style="max-width:1100px;margin:auto;padding:30px 16px;">
+
+<!-- CONTACT INFO -->
+<div id="contactInfo" style="
+display:none;
+background:#020617;
+padding:18px;
+border-radius:16px;
+border-left:5px solid #22c55e;
+margin-bottom:24px;
+animation:slide .4s ease;
+">
+<p>📱 <b>Mobile:</b> 9580109568</p>
+<p>📧 <b>Email:</b> krishnanandsingh11041@gmail.com</p>
+</div>
+
+<!-- MOTIVATION -->
+<section style="
+background:linear-gradient(135deg,#0f766e,#134e4a);
+padding:22px;
+border-radius:18px;
+margin-bottom:30px;
+text-align:center;
+">
+<h3>🔥 Motivation</h3>
+<p id="quoteText" style="min-height:50px;font-style:italic;"></p>
+<button id="quoteBtn" style="
+padding:10px 22px;
+border-radius:20px;
+border:none;
+background:#facc15;
+font-weight:700;
+cursor:pointer;
+">
+Change Quote
+</button>
+</section>
+
+<!-- SKILLS -->
+<section style="margin-bottom:30px;">
+<h2 style="color:#22c55e;">💻 Skills</h2>
+
+<div id="skills" style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:14px;
+"></div>
+
+<div id="skillDetails" style="
+display:none;
+margin-top:20px;
+background:#020617;
+padding:20px;
+border-radius:16px;
+border-left:5px solid #22c55e;
+"></div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+<h2 style="color:#facc15;">📁 Projects (Click)</h2>
+<div id="projects"></div>
+</section>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" style="
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+align-items:center;
+justify-content:center;
+z-index:999;
+">
+<div style="
+background:#020617;
+padding:25px;
+border-radius:18px;
+max-width:400px;
+animation:pop .3s ease;
+">
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+<button onclick="closeModal()" style="
+margin-top:10px;
+padding:8px 20px;
+border-radius:20px;
+border:none;
+background:#22c55e;
+color:white;
+cursor:pointer;
+">
+Close
+</button>
+</div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+// Resume button
+const resumeBtn = document.getElementById("resumeBtn");
+resumeBtn.onclick = () => {
+    const link = document.createElement("a");
+    link.href = "resume.pdf";
+    link.download = "Krishna_Nand_Singh_Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+
+// Contact toggle
+const contactBtn = document.getElementById("contactBtn");
+const contactInfo = document.getElementById("contactInfo");
+
+contactBtn.onclick = () => {
+    contactInfo.style.display =
+    contactInfo.style.display === "none" ? "block" : "none";
+};
+
+// Motivation
+const quotes = [
+"Consistency beats talent when talent doesn’t work hard.",
+"Skills pay bills, excuses don’t.",
+"Code daily, results follow.",
+"Future depends on what you do today.",
+"Small progress every day wins."
+];
+let qi = 0;
+const quoteText = document.getElementById("quoteText");
+quoteText.innerText = quotes[qi];
+
+document.getElementById("quoteBtn").onclick = () => {
+    qi = (qi + 1) % quotes.length;
+    quoteText.innerText = quotes[qi];
+};
+
+// Skills
+const skillsData = {
+"C Programming":70,
+"C++":65,
+"Python":60,
+"JavaScript":75,
+"HTML & CSS":80,
+"MySQL":70,
+"DBMS":65,
+"Problem Solving":85
+};
+
+const skillsBox = document.getElementById("skills");
+const skillDetails = document.getElementById("skillDetails");
+
+Object.keys(skillsData).forEach(skill => {
+    const d = document.createElement("div");
+    d.innerText = skill;
+    d.style.background = "#0f172a";
+    d.style.padding = "14px";
+    d.style.borderRadius = "14px";
+    d.style.cursor = "pointer";
+
+    d.onclick = () => {
+        skillDetails.style.display = "block";
+        skillDetails.innerHTML = `
+        <h3>${skill}</h3>
+        <div style="background:#1e293b;border-radius:10px;">
+        <div style="height:16px;width:${skillsData[skill]}%;
+        background:#22c55e;animation:grow 1s;"></div>
+        </div>
+        <p>Proficiency: ${skillsData[skill]}%</p>
+        `;
+        skillDetails.scrollIntoView({behavior:"smooth"});
+    };
+
+    skillsBox.appendChild(d);
+});
+
+// Projects
+const projectData = [
+["Student Management System","MySQL based system with relations & queries"],
+["JS Calculator","Calculator with clean JS logic"],
+["To-Do App","Task manager using JavaScript"],
+["Portfolio Website","Dynamic portfolio deployed on Netlify"]
+];
+
+const projectBox = document.getElementById("projects");
+
+projectData.forEach(p => {
+    const c = document.createElement("div");
+    c.innerText = p[0];
+    c.style.background = "#0f172a";
+    c.style.padding = "14px";
+    c.style.borderRadius = "14px";
+    c.style.marginBottom = "10px";
+    c.style.cursor = "pointer";
+    c.onclick = () => openModal(p[0], p[1]);
+    projectBox.appendChild(c);
+});
+
+function openModal(t, d){
+    modal.style.display = "flex";
+    modalTitle.innerText = t;
+    modalDesc.innerText = d;
+}
+function closeModal(){
+    modal.style.display = "none";
+}
+</script>
+
+<style>
+#fire{
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent);
+animation:fireMove 2s infinite;
+}
+@keyframes fireMove{
+0%{left:-100%}
+50%{left:100%}
+100%{left:100%}
+}
+@keyframes grow{from{width:0}}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+@keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slide{from{transform:translateY(-10px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+
+</body>
+</html>
